@@ -51,7 +51,11 @@
       -webkit-font-smoothing:antialiased;
       -webkit-overflow-scrolling:touch;
     }
-    body.modal-open{overflow:hidden}
+    body.modal-open{
+      overflow:hidden;
+      position:fixed;
+      width:100%;
+    }
     button,input{font:inherit}
     button{color:inherit}
     img{display:block;max-width:100%}
@@ -310,7 +314,10 @@
       border-radius:22px 22px 0 0;
       box-shadow:0 -18px 50px rgba(0,0,0,.22);
       padding-bottom:max(16px,env(safe-area-inset-bottom));
+      overflow-y:auto;
+      -webkit-overflow-scrolling:touch;
       overscroll-behavior:contain;
+      touch-action:pan-y;
     }
 
     .sheet-handle{
@@ -651,12 +658,6 @@
       <button class="language-option" data-lang="ar">
         <span>العربية</span><span class="check"></span>
       </button>
-      <button class="language-option" data-lang="ru">
-        <span>Русский</span><span class="check"></span>
-      </button>
-      <button class="language-option" data-lang="zh">
-        <span>中文（简体）</span><span class="check"></span>
-      </button>
     </div>
   </div>
 </div>
@@ -687,49 +688,17 @@
       itemDetails:"تفاصيل الصنف",
       noResults:"لم يتم العثور على أصناف.",
       custom:"تخصيص"
-    },
-    ru:{
-      chooseLanguage:"Выберите язык",
-      itemDetails:"Подробности предложения",
-      noResults:"Предложения не найдены.",
-      custom:"Настроить"
-    },
-    zh:{
-      chooseLanguage:"选择语言",
-      itemDetails:"优惠详情",
-      noResults:"未找到优惠项目。",
-      custom:"自定义"
-    }
-  };
+    },};
 
-  // The following information applies to all six promotions and appears
-  // in each item's detail popup only (never on the promotions cards).
-  const OFFER_DETAILS = {
-    en: {
-      validityLabel: "Validity", validity: "1st – 30th November 2026",
-      timeLabel: "Timings", time: "10:00 AM – 8:00 PM | Daily",
-      locationLabel: "Location", location: "The Infinite Pool | Level M3"
-    },
-    ar: {
-      validityLabel: "الصلاحية", validity: "1 – 30 نوفمبر 2026",
-      timeLabel: "المواعيد", time: "10:00 صباحًا – 8:00 مساءً | يوميًا",
-      locationLabel: "الموقع", location: "ذا إنفينيت بول | الطابق M3"
-    },
-    ru: {
-      validityLabel: "Срок действия", validity: "1–30 ноября 2026 года",
-      timeLabel: "Часы работы", time: "10:00–20:00 | Ежедневно",
-      locationLabel: "Место", location: "The Infinite Pool | уровень M3"
-    },
-    zh: {
-      validityLabel: "有效期", validity: "2026年11月1日至30日",
-      timeLabel: "营业时间", time: "上午10:00至晚上8:00 | 每日",
-      locationLabel: "地点", location: "The Infinite Pool | M3层"
-    }
+  // Promotion validity, timings and locations are stored per promotion below.
+  const OFFER_DETAIL_LABELS = {
+    en: { validityLabel: "Validity", timeLabel: "Timings", locationLabel: "Location" },
+    ar: { validityLabel: "الصلاحية", timeLabel: "المواعيد", locationLabel: "الموقع" }
   };
 
   const CAT = {
-    "alcoholic-promotion":{en:"Alcoholic Promotion", ar:"Alcoholic Promotion", ru:"Алкогольные акции", zh:"酒精饮品优惠"},
-    "non-alcoholic-promotions":{en:"Non Alcoholic Promotions", ar:"Non Alcoholic Promotions", ru:"Безалкогольные акции", zh:"无酒精饮品优惠"}
+    "alcoholic-promotion":{en:"Alcoholic Promotion", ar:"Alcoholic Promotion"},
+    "non-alcoholic-promotions":{en:"Non Alcoholic Promotions", ar:"Non Alcoholic Promotions"}
   };
 
   /*
@@ -745,6 +714,10 @@
   {
     "id": "offer-1",
     "image": "offer 1.jpg",
+    "details": {
+      "en": { "validity": "1st – 30th November 2026", "time": "10:00 AM – 8:00 PM | Daily", "location": "The Infinite Pool | Level M3" },
+      "ar": { "validity": "1 – 30 نوفمبر 2026", "time": "10:00 صباحًا – 8:00 مساءً | يوميًا", "location": "ذا إنفينيت بول | الطابق M3" }
+    },
     "cat": "alcoholic-promotion",
     "price": "250.00",
     "en": {
@@ -754,41 +727,31 @@
     "ar": {
       "name": "دلو البيرة وأجنحة الدجاج",
       "desc": "أضف نكهة مميزة إلى أمسيتك مع هذا العرض المتكامل: 5 زجاجات بيرة باردة وطبق من أجنحة الدجاج الحارة!"
-    },
-    "ru": {
-      "name": "Ведёрко пива и куриные крылышки",
-      "desc": "Добавьте остроты вашему вечеру с идеальным сочетанием: 5 бутылок охлаждённого пива и порция острых куриных крылышек!"
-    },
-    "zh": {
-      "name": "冰镇啤酒桶配香辣鸡翅",
-      "desc": "为夜晚增添火辣滋味！畅享5瓶冰镇啤酒，搭配一盘香辣鸡翅，组成绝佳美味组合！"
-    }
-  },
+    },},
   {
     "id": "offer-2",
     "image": "offer 2.jpg",
+    "details": {
+      "en": { "validity": "1st – 30th November 2026", "time": "10:00 AM – 8:00 PM | Daily", "location": "The Infinite Pool | Level M3" },
+      "ar": { "validity": "1 – 30 نوفمبر 2026", "time": "10:00 صباحًا – 8:00 مساءً | يوميًا", "location": "ذا إنفينيت بول | الطابق M3" }
+    },
     "cat": "alcoholic-promotion",
     "price": "199.00",
     "en": {
-      "name": "Unlimited Sausages & Beer Bucket",
+      "name": "Beer Bucket with Unlimited Sausage",
       "desc": "Enjoy unlimited sausages with 5 chilled bottles of beer perfect for a relaxed meal with friends."
     },
     "ar": {
-      "name": "نقانق غير محدودة ودلو بيرة",
+      "name": "دلو بيرة مع نقانق غير محدودة",
       "desc": "استمتع بكمية غير محدودة من النقانق مع 5 زجاجات بيرة باردة، في وجبة مثالية للاسترخاء برفقة الأصدقاء."
-    },
-    "ru": {
-      "name": "Сосиски без ограничений и ведёрко пива",
-      "desc": "Наслаждайтесь неограниченным количеством сосисок и 5 бутылками охлаждённого пива — идеальный вариант для непринуждённой встречи с друзьями."
-    },
-    "zh": {
-      "name": "无限量香肠配啤酒桶",
-      "desc": "尽享无限量香肠及5瓶冰镇啤酒，与朋友轻松聚餐的理想之选。"
-    }
-  },
+    },},
   {
     "id": "offer-3",
     "image": "offer 3.jpg",
+    "details": {
+      "en": { "validity": "1st – 30th November 2026", "time": "12:00 PM – 7:00 PM | Daily", "location": "The Infinite Pool | Level M3" },
+      "ar": { "validity": "1 – 30 نوفمبر 2026", "time": "12:00 ظهرًا – 7:00 مساءً | يوميًا", "location": "ذا إنفينيت بول | الطابق M3" }
+    },
     "cat": "alcoholic-promotion",
     "price": "119.00",
     "en": {
@@ -798,19 +761,14 @@
     "ar": {
       "name": "ليالي الباستا والنبيذ",
       "desc": "باستا بينّي ألفريدو الكلاسيكية، تُقدَّم مع كأسين من نبيذ المطعم لتجربة متكاملة."
-    },
-    "ru": {
-      "name": "Вечера пасты и вина",
-      "desc": "Классическая паста пенне альфредо в идеальном сочетании с двумя бокалами домашнего вина."
-    },
-    "zh": {
-      "name": "意面与葡萄酒之夜",
-      "desc": "经典阿尔弗雷多奶油斜管意面，搭配两杯店选葡萄酒，风味相得益彰。"
-    }
-  },
+    },},
   {
     "id": "offer-4",
     "image": "offer 4.jpg",
+    "details": {
+      "en": { "validity": "1st – 30th November 2026", "time": "12:30 PM – 4:30 PM | Daily", "location": "Lemon Pepper | Level M1" },
+      "ar": { "validity": "1 – 30 نوفمبر 2026", "time": "12:30 ظهرًا – 4:30 مساءً | يوميًا", "location": "ليمون بيبر | الطابق M1" }
+    },
     "cat": "non-alcoholic-promotions",
     "price": "50.00",
     "en": {
@@ -820,19 +778,14 @@
     "ar": {
       "name": "غداء عمل سريع",
       "desc": "غداء عمل بكل بساطة. مقبلات وطبق رئيسي ومشروب يمنحك النشاط لمواصلة يومك."
-    },
-    "ru": {
-      "name": "Быстрый бизнес-ланч",
-      "desc": "Бизнес-ланч без лишних хлопот: закуска, основное блюдо и напиток, чтобы зарядиться энергией на весь день."
-    },
-    "zh": {
-      "name": "快捷商务午餐",
-      "desc": "商务午餐，简单又省心。包含前菜、主菜及一杯饮品，为接下来的工作补充能量。"
-    }
-  },
+    },},
   {
     "id": "offer-5",
     "image": "offer 5.jpg",
+    "details": {
+      "en": { "validity": "1st – 30th November 2026", "time": "6:30 PM – 10:30 PM | Daily", "location": "Lemon Pepper | Level M1" },
+      "ar": { "validity": "1 – 30 نوفمبر 2026", "time": "6:30 مساءً – 10:30 مساءً | يوميًا", "location": "ليمون بيبر | الطابق M1" }
+    },
     "cat": "non-alcoholic-promotions",
     "price": "69.00",
     "en": {
@@ -842,19 +795,14 @@
     "ar": {
       "name": "بوفيه العشاء",
       "desc": "استمتع ببوفيه عشاء شهي يضم تشكيلة من المقبلات والعصائر المنعشة والأطباق الرئيسية الغنية والحلويات الشهية."
-    },
-    "ru": {
-      "name": "Шведский стол на ужин",
-      "desc": "Насладитесь вкусным ужином в формате шведского стола с выбором закусок, освежающих соков, сытных основных блюд и аппетитных десертов."
-    },
-    "zh": {
-      "name": "自助晚餐",
-      "desc": "尽情享用丰盛的自助晚餐，包括精选前菜、清爽果汁、丰盛主菜及诱人甜点。"
-    }
-  },
+    },},
   {
     "id": "offer-6",
     "image": "offer 6.jpg",
+    "details": {
+      "en": { "validity": "1st – 30th November 2026", "time": "12:30 PM – 3:30 PM | Daily", "location": "Lemon Pepper | Level M1" },
+      "ar": { "validity": "1 – 30 نوفمبر 2026", "time": "12:30 ظهرًا – 3:30 مساءً | يوميًا", "location": "ليمون بيبر | الطابق M1" }
+    },
     "cat": "non-alcoholic-promotions",
     "price": "99.00",
     "en": {
@@ -864,22 +812,13 @@
     "ar": {
       "name": "تجربة مائدة الشيف",
       "desc": "أمسية على مائدة الشيف. استمتع بثلاثة أطباق أُعدّت بعناية، تعكس نكهات الشيف المختارة وإبداعه في فن الطهي."
-    },
-    "ru": {
-      "name": "Гастрономический вечер за столом шеф-повара",
-      "desc": "Вечер за столом шеф-повара. Откройте для себя три тщательно продуманных блюда, раскрывающих авторское сочетание вкусов и кулинарное мастерство шеф-повара."
-    },
-    "zh": {
-      "name": "主厨餐桌体验",
-      "desc": "主厨餐桌之夜。品尝精心打造的三道式佳肴，领略主厨甄选的风味与独特烹饪创意。"
-    }
-  }
+    },}
 ];
 
   const categoryOrder = ["alcoholic-promotion", "non-alcoholic-promotions"];
 
   let currentLang = localStorage.getItem("kow-promotions-lang") || "en";
-  if(!["en","ar","ru","zh"].includes(currentLang)) currentLang = "en";
+  if(!["en","ar"].includes(currentLang)) currentLang = "en";
 
   const promotionsContent = document.getElementById("promotionsContent");
   const noResults = document.getElementById("noResults");
@@ -1008,7 +947,8 @@
     if(!item) return;
 
     const t = item[currentLang];
-    const details = OFFER_DETAILS[currentLang];
+    const detailLabels = OFFER_DETAIL_LABELS[currentLang];
+    const details = item.details[currentLang];
 
     const modifiers = item.modifiers
       ? item.modifiers[currentLang].map(m=>`
@@ -1034,9 +974,9 @@
         ${t.desc ? `<p class="detail-desc">${esc(t.desc)}</p>` : ""}
         ${modifiers}
         <div class="offer-details" aria-label="Offer details">
-          <div class="offer-detail-row"><strong>${esc(details.validityLabel)}:</strong> <span>${esc(details.validity)}</span></div>
-          <div class="offer-detail-row"><strong>${esc(details.timeLabel)}:</strong> <span>${esc(details.time)}</span></div>
-          <div class="offer-detail-row"><strong>${esc(details.locationLabel)}:</strong> <span>${esc(details.location)}</span></div>
+          <div class="offer-detail-row"><strong>${esc(detailLabels.validityLabel)}:</strong> <span>${esc(details.validity)}</span></div>
+          <div class="offer-detail-row"><strong>${esc(detailLabels.timeLabel)}:</strong> <span>${esc(details.time)}</span></div>
+          <div class="offer-detail-row"><strong>${esc(detailLabels.locationLabel)}:</strong> <span>${esc(details.location)}</span></div>
         </div>
       </div>
     `;
@@ -1069,6 +1009,37 @@
     closeOverlay("languageOverlay");
   }
 
+  // Lock the page behind an open popup while keeping the popup itself scrollable.
+  let lockedScrollY = 0;
+  let previousHtmlOverflow = "";
+
+  function lockPageScroll(){
+    if(document.body.classList.contains("modal-open")) return;
+
+    lockedScrollY = window.scrollY || window.pageYOffset || 0;
+    previousHtmlOverflow = document.documentElement.style.overflow;
+
+    document.documentElement.style.overflow = "hidden";
+    document.body.classList.add("modal-open");
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${lockedScrollY}px`;
+    document.body.style.left = "0";
+    document.body.style.width = "100%";
+  }
+
+  function unlockPageScroll(){
+    if(!document.body.classList.contains("modal-open")) return;
+
+    document.body.classList.remove("modal-open");
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.width = "";
+    document.documentElement.style.overflow = previousHtmlOverflow;
+
+    window.scrollTo(0, lockedScrollY);
+  }
+
   function closeAllOverlays(exceptId=null){
     document.querySelectorAll(".overlay.open").forEach(overlay=>{
       if(overlay.id !== exceptId){
@@ -1076,8 +1047,9 @@
       }
     });
 
-    if(!document.querySelector(".overlay.open")){
-      document.body.classList.remove("modal-open");
+    // When another popup is about to open, keep the page locked throughout.
+    if(!document.querySelector(".overlay.open") && !exceptId){
+      unlockPageScroll();
     }
   }
 
@@ -1088,7 +1060,7 @@
     // Only one bottom popup can be open at a time.
     closeAllOverlays(id);
     target.classList.add("open");
-    document.body.classList.add("modal-open");
+    lockPageScroll();
   }
 
   function toggleOverlay(id){
@@ -1099,15 +1071,15 @@
       target.classList.remove("open");
 
       if(!document.querySelector(".overlay.open")){
-        document.body.classList.remove("modal-open");
+        unlockPageScroll();
       }
       return;
     }
 
     // Opening a different popup automatically closes the current one.
-    closeAllOverlays();
+    closeAllOverlays(id);
     target.classList.add("open");
-    document.body.classList.add("modal-open");
+    lockPageScroll();
   }
 
   function closeOverlay(id){
@@ -1115,7 +1087,7 @@
     if(el) el.classList.remove("open");
 
     if(!document.querySelector(".overlay.open")){
-      document.body.classList.remove("modal-open");
+      unlockPageScroll();
     }
   }
 
