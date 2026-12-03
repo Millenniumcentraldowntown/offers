@@ -204,15 +204,15 @@
     .product-card:active{transform:scale(.992)}
 
     .product-image{
-      position:relative;
-      aspect-ratio:1.17 / 1;
-      overflow:hidden;
-      background:#dfe7e8;
+       position:relative;
+       aspect-ratio:226 / 193;
+       overflow:hidden;
+       background:#ffffff;
     }
-    .product-image img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
+     .product-image img{
+       width:100%;
+       height:100%;
+       object-fit:contain;
     }
 
     .product-body{
@@ -404,15 +404,15 @@
     }
 
     .detail-image{
-      width:100%;
-      aspect-ratio:1.4 / 1;
-      overflow:hidden;
-      background:#dfe7e8;
+       width:100%;
+       aspect-ratio:226 / 193;
+       overflow:hidden;
+       background:#ffffff;
     }
-    .detail-image img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
+     .detail-image img{
+       width:100%;
+       height:100%;
+       object-fit:contain;
     }
 
     .detail-content{
@@ -701,7 +701,8 @@
 
   const CAT = {
     "alcoholic-promotion":{en:"Beverage Promotions", ar:"عروض المشروبات"},
-    "non-alcoholic-promotions":{en:"Food Promotions", ar:"عروض الطعام"}
+    "non-alcoholic-promotions":{en:"Food Promotions", ar:"عروض الطعام"},
+    "festive-promotion":{en:"Festive Promotions", ar:"العروض الاحتفالية"}
   };
 
   /*
@@ -799,26 +800,64 @@
       "name": "بوفيه العشاء",
       "desc": "استمتع ببوفيه عشاء شهي يضم تشكيلة من المقبلات والعصائر المنعشة والأطباق الرئيسية الغنية والحلويات الشهية."
     },},
+
   {
     "id": "offer-6",
     "image": "offer 6.jpg",
     "details": {
-      "en": { "validity": "1st – 31st December 2026", "time": "12:30 PM – 3:30 PM | Daily", "location": "Lemon Pepper | Level M1" },
-      "ar": { "validity": "1 – 31 ديسمبر 2026", "time": "12:30 ظهرًا – 3:30 مساءً | يوميًا", "location": "ليمون بيبر | الطابق M1" }
+      "en": { "validity": "1st – 31st December 2026", "time": "10:00 AM – 8:00 PM | Every Day", "location": "The Infinite Pool | Level M3" },
+      "ar": { "validity": "1 – 31 ديسمبر 2026", "time": "10:00 صباحًا – 8:00 مساءً | يوميًا", "location": "ذا إنفينيت بول | الطابق M3" }
     },
-    "cat": "non-alcoholic-promotions",
-    "price": "99.00",
+    "cat": "alcoholic-promotion",
+    "price": "149.00",
     "en": {
-      "name": "Chef’s Table Experience",
-      "desc": "An Evening at the Chef’s Table. Experience three carefully crafted courses, showcasing the chef’s selection of flavours and culinary creativity."
+      "name": "Crafted to Captivate",
+      "desc": "Selected bottle of wine at AED 149."
     },
     "ar": {
-      "name": "تجربة مائدة الشيف",
-      "desc": "أمسية على مائدة الشيف. استمتع بثلاثة أطباق أُعدّت بعناية، تعكس نكهات الشيف المختارة وإبداعه في فن الطهي."
-    },}
+      "name": "سحر مختار بعناية",
+      "desc": "زجاجة نبيذ مختارة بسعر 149 درهمًا."
+    }
+  },
+  {
+    "id": "offer-7",
+    "image": "offer 7.jpg",
+    "details": {
+      "en": { "validity": "1st – 31st December 2026", "time": "06:00 PM – 12:00 AM | Every Day", "location": "The Infinite Pool | Level M3" },
+      "ar": { "validity": "1 – 31 ديسمبر 2026", "time": "6:00 مساءً – 12:00 منتصف الليل | يوميًا", "location": "ذا إنفينيت بول | الطابق M3" }
+    },
+    "cat": "alcoholic-promotion",
+    "price": "130.00",
+    "en": {
+      "name": "Triple the Cheers",
+      "desc": "Buy two draught pints and enjoy the third one on us. Gather your friends and raise your glasses today."
+    },
+    "ar": {
+      "name": "ثلاثة أضعاف البهجة",
+      "desc": "اشترِ كوبين من البيرة الطازجة واستمتع بالثالث مجانًا. اجمع أصدقاءك وارفعوا كؤوسكم اليوم."
+    }
+  },
+  {
+    "id": "offer-8",
+    "image": "offer 8.jpg",
+    "details": {
+      "en": { "validity": "December 25th", "time": "06:30 PM – 10:30 PM", "location": "Lemon Pepper | Level M1" },
+      "ar": { "validity": "25 ديسمبر", "time": "6:30 مساءً – 10:30 مساءً", "location": "ليمون بيبر | الطابق M1" }
+    },
+    "cat": "festive-promotion",
+    "price": "125.00",
+    "en": {
+      "name": "Savour the Spirit of Christmas",
+      "desc": "Celebrate Christmas with a festive buffet full of joy, flavour, and cheer! Gather your loved ones and make this Christmas night truly special."
+    },
+    "ar": {
+      "name": "استمتعوا بروح عيد الميلاد",
+      "desc": "احتفلوا بعيد الميلاد مع بوفيه احتفالي مليء بالبهجة والنكهات والأجواء السعيدة! اجمعوا أحبّاءكم واجعلوا ليلة عيد الميلاد مميزة حقًا."
+    }
+  }
 ];
 
-  const categoryOrder = ["alcoholic-promotion", "non-alcoholic-promotions"];
+  const categoryOrder = ["alcoholic-promotion", "non-alcoholic-promotions", "festive-promotion"];
 
   let currentLang = localStorage.getItem("kow-promotions-lang") || "en";
   if(!["en","ar"].includes(currentLang)) currentLang = "en";
